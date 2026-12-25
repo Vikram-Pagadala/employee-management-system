@@ -1,5 +1,7 @@
 # PeopleDesk | Employee Management System
 
+![PeopleDesk logo](logo.svg)
+
 An open-source static, browser-only employee management demo. A fictional workforce is included to explore team assignments, attendance status, leave decisions and dashboard counts. No account, database or server needed.
 
 ## Run
@@ -11,7 +13,22 @@ python3 -m http.server 8000
 # open http://localhost:8000
 ```
 
-Use the directory filters, add or edit a fictional employee, create teams, update attendance, submit a leave request, and approve or decline it. The overview updates with the changes. Reset demo restores the original data (with confirmation). Duplicate department names, invalid leave dates, overlapping active requests and deleting occupied departments are rejected.
+## Ten working workflows
+
+The dashboard contains ten numbered shortcuts, with controls grouped into their respective sections.
+
+1. Add a fictional employee with an automatically generated ID.
+2. Search, filter and edit directory records.
+3. Create teams.
+4. Rename teams (updates current assignments) or remove empty teams.
+5. Update the manual current attendance status per employee.
+6. Record or update a status for a particular employee and calendar date.
+7. Browse dated attendance records by employee or date, and export matching rows as CSV.
+8. Submit a fictional leave request with inclusive start/end dates.
+9. Filter leave by status and approve or decline pending requests.
+10. Select a date in the team capacity report; export team headcount, dated attendance and approved-leave counts as CSV.
+
+Supporting features include live metrics, a snapshot chart, local persistence and confirmation before reset or removal of an empty team. Duplicate department names, invalid attendance and leave dates, overlapping active requests and deleting occupied departments are rejected. Dated attendance uses a single record per employee/date; another submission updates that record. Older v1 local data is migrated additively (no new historical records invented), and reset restores the included fictional sample.
 
 ## Technical overview
 
@@ -29,15 +46,15 @@ For GitHub Pages, open repository **Settings → Pages**, select **Deploy from a
 
 ## Demo boundaries
 
-All initial employee names and IDs are fictional. Use fictional records only. LocalStorage is browser-local; it is not encrypted, shared, authenticated, synchronized or a production-grade HR system. Attendance is a current manually selected status, not historical attendance, and leave dates are inclusive calendar days. No payroll, sensitive health particulars or real employee data should be entered. There is no backend or authorization; all visitors control their own demo state.
+All initial employee names and IDs are fictional. Use fictional records only. LocalStorage is browser-local; it is not encrypted, shared, authenticated, synchronized or a production-grade HR system. The current attendance snapshot is manually selected and independent of dated attendance history. The capacity report uses current team assignments, not historical roster snapshots, and approved leave is a separate overlapping indicator. Leave dates are inclusive calendar days; no workday, holiday or payroll calculations are included. No payroll, sensitive health particulars or real employee data should be entered. There is no backend or authorization; all visitors control their own demo state.
 
 ## Contributing
 
 Forks welcome. Please use GitHub Discussions for feedback and feature ideas; use Issues for specific reproducible bugs. Potential directions for discussion:
 
 - keyboard and screen-reader usability testing
-- CSV export of the fictional records
-- optional date-based attendance history
+- import and preview of fictional CSV records
+- optional historical department assignment snapshots
 - leave-calendar visualizations
 - localization or RTL language support
 

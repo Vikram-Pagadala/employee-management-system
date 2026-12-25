@@ -40,16 +40,29 @@
   function renderTeams() {
     const cards=$('team-cards');cards.replaceChildren();
     for(const name of state.departments){const count=state.employees.filter(e=>e.department===name).length,card=el('article',undefined,'teamcard');card.append(el('h3',name),el('div',String(count),'count'),el('p','Employees','caption'));
-      const remove=button('Remove empty team',()=>{if(confirm('Remove team '+name+'?'))change(()=>M.removeDepartment(state,name),'Team removed');});remove.disabled=count>0||state.departments.length===1;card.append(remove);cards.append(card);}
+      const rename=button('Rename',()=>openDialog('Rename team',()=>field('name','Team name','text',[],name),data=>M.renameDepartment(state,name,data.name)));card.append(rename);const remove=button('Remove empty team',()=>{if(confirm('Remove team '+name+'?'))change(()=>M.removeDepartment(state,name),'Team removed');});remove.disabled=count>0||state.departments.length===1;card.append(remove);cards.append(card);}
   }
   function renderLeave(){
     const body=$('requests');body.replaceChildren();
-    for(const request of state.requests.slice().reverse()){
+    const filtered=state.requests.filter(r=>!$('leave-filter').value||r.status===$('leave-filter').value);
+    for(const request of filtered.slice().reverse()){
       const row=el('tr');const who=state.employees.find(e=>e.id===request.employeeId);cell(row,request.id+' · '+request.type);cell(row,who.name);cell(row,request.start+' to '+request.end);cell(row).append(el('span',request.status,'pill '+request.status));
       const actions=cell(row);if(request.status==='Pending'){for(const [text,status] of [['Approve','Approved'],['Decline','Declined']]){const b=button(text,()=>change(()=>M.decideLeave(state,request.id,status),'Request '+status.toLowerCase()));b.setAttribute('aria-label',text+' '+request.id);actions.append(b);}}else actions.textContent='Decision recorded';body.append(row);
-    }if(!state.requests.length)emptyRow(body,5,'No leave requests.');
+    }if(!filtered.length)emptyRow(body,5,'No leave requests match this view.');
   }
-  function render(){renderMetrics();renderDirectory();renderTeams();renderLeave();}
+  function currentHistory(){return M.filterHistory(state,{employeeId:$('history-employee').value,date:$('history-date').value});}
+  function renderHistory(){
+    const filter=$('history-employee'),selected=filter.value;
+    filter.replaceChildren(option('','All employees'),...state.employees.map(e=>option(e.id,e.name+' ('+e.id+')')));
+    if(state.employees.some(e=>e.id===selected))filter.value=selected;
+    const body=$('history-rows');body.replaceChildren();const rows=currentHistory();
+    for(const r of rows){const row=el('tr');cell(row,r.date);cell(row,state.employees.find(e=>e.id===r.employeeId).name+' ('+r.employeeId+')');cell(row,r.status);body.append(row);}
+    if(!rows.length)emptyRow(body,3,'No records match this view.');
+  }
+  function reportRows(){return M.teamReport(state,$('report-date').value);}
+  function renderReport(){const body=$('report-rows');body.replaceChildren();try{for(const item of reportRows()){const row=el('tr');Object.values(item).forEach(v=>cell(row,String(v)));body.append(row);}}catch(e){emptyRow(body,7,e.message);}}
+  function downloadCsv(filename,csv){const url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));const link=el('a');link.href=url;link.download=filename;document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);}
+  function render(){renderMetrics();renderDirectory();renderTeams();renderHistory();renderLeave();renderReport();}
   const dialog=$('editor'),form=$('editor-form'),fields=$('fields');let submitForm;
   function field(name,label,type,values,current='') {
     const wrapper=el('label',label); let node;
@@ -62,9 +75,16 @@
   $('add-employee').addEventListener('click',()=>employeeDialog());
   $('add-team').addEventListener('click',()=>openDialog('Create team',()=>field('name','Team name','text'),data=>M.addDepartment(state,data.name)));
   $('add-leave').addEventListener('click',()=>{if(!state.employees.length){notify('Add an employee first.');return;}openDialog('New leave request',()=>{field('employeeId','Employee','select',state.employees.map(e=>[e.id,e.name+' ('+e.id+')']));field('type','Leave type','select',M.TYPES);field('start','Start date','date');field('end','End date (inclusive)','date');},data=>M.addLeave(state,data));});
+  $('add-attendance').addEventListener('click',()=>{if(!state.employees.length){notify('Add an employee first.');return;}openDialog('Record dated attendance',()=>{field('employeeId','Employee','select',state.employees.map(e=>[e.id,e.name+' ('+e.id+')']));field('date','Date','date',[],$('history-date').value||$('report-date').value);field('status','Status','select',M.ATTENDANCE);},data=>M.recordAttendance(state,data));});
+  for(const id of ['history-employee','history-date']) $(id).addEventListener('change',renderHistory);
+  $('clear-history').addEventListener('click',()=>{$('history-employee').value='';$('history-date').value='';renderHistory();});
+  $('leave-filter').addEventListener('change',renderLeave);$('report-date').addEventListener('change',renderReport);
+  $('export-history').addEventListener('click',()=>{const rows=currentHistory();downloadCsv('peopledesk-attendance.csv',M.toCsv(['Date','Employee ID','Fictional employee','Status'],rows.map(r=>[r.date,r.employeeId,state.employees.find(e=>e.id===r.employeeId).name,r.status])));notify('Attendance CSV exported');});
+  $('export-report').addEventListener('click',()=>{try{const rows=reportRows();downloadCsv('peopledesk-capacity-'+$('report-date').value+'.csv',M.toCsv(['Date','Team','Headcount','Present','Remote','Absent','Unrecorded','Approved leave'],rows.map(r=>[$('report-date').value,...Object.values(r)])));notify('Capacity CSV exported');}catch(e){notify(e.message);}});
+  document.querySelectorAll('[data-trigger]').forEach(control=>control.addEventListener('click',()=>$(control.dataset.trigger).click()));
   form.addEventListener('submit',event=>{event.preventDefault();try{submitForm(Object.fromEntries(new FormData(form))); const saved=M.save(localStorage,state);dialog.close();render();notify(saved?'Changes saved':'Changes saved in this session only');}catch(e){$('form-error').textContent=e.message;}});
   for(const id of ['cancel','close-editor']) $(id).addEventListener('click',()=>dialog.close());
   $('search').addEventListener('input',renderDirectory);$('team-filter').addEventListener('change',renderDirectory);
-  $('reset').addEventListener('click',()=>{if(confirm('Restore the original demo records and discard local changes?')){state=M.seed();M.save(localStorage,state);$('search').value='';$('team-filter').value='';render();notify('Demo reset');}});
+  $('reset').addEventListener('click',()=>{if(confirm('Restore the original demo records and discard local changes?')){state=M.seed();M.save(localStorage,state);$('search').value='';$('team-filter').value='';$('history-employee').value='';$('history-date').value='';$('leave-filter').value='';$('report-date').value='2027-01-04';render();notify('Demo reset');}});
   render();
 })();

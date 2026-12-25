@@ -2,27 +2,44 @@
 <html lang="en">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PeopleDesk | Employee Management System</title><meta name="description" content="An open-source, browser-only synthetic workforce management demo."><link rel="stylesheet" href="style.css">
-<script src="model.js" defer></script><script src="app.js" defer></script></head>
+<script src="model.js" defer></script><script src="app.js" defer></script><link rel="icon" type="image/svg+xml" href="./mark.svg"></head>
 <body>
 <a href="#main" class="skip">Skip to main content</a>
 <div class="shell">
-<aside class="sidebar"><div class="brand"><span class="logo" aria-hidden="true">P</span><div>PeopleDesk<small>WORKFORCE STUDIO</small></div></div>
+<aside class="sidebar"><div class="brand"><span class="logo" aria-hidden="true"><img src="./mark.svg" alt="" width="40" height="40"></span><div>PeopleDesk<small>WORKFORCE STUDIO</small></div></div>
 <p class="navtitle">WORKSPACE</p><nav aria-label="Main navigation">
-<a href="#overview">◫ &nbsp; Overview</a><a href="#directory">◉ &nbsp; Directory</a><a href="#teams">▧ &nbsp; Teams</a><a href="#leave">▤ &nbsp; Leave requests</a></nav>
+<a href="#overview">◫ &nbsp; Overview</a><a href="#directory">◉ &nbsp; Directory</a><a href="#teams">▧ &nbsp; Teams</a><a href="#attendance-history">◷ &nbsp; Attendance records</a><a href="#leave">▤ &nbsp; Leave requests</a><a href="#reports">▥ &nbsp; Reports &amp; exports</a></nav>
 <div class="sidefoot"><span class="demo-dot"></span> Demo workspace<br><small>Browser-only · synthetic data</small></div>
 </aside>
 <main id="main" tabindex="-1">
 <header class="top"><div><p class="eyebrow">EMPLOYEE MANAGEMENT SYSTEM</p><h1>People, organized.</h1><p class="sub">A clear view of your sample workforce, teams and requests.</p></div><button id="reset" class="btn secondary">Reset demo</button></header>
 <div class="notice" role="note"><strong>Demo only.</strong> Use fictional names. Records stay in this browser; there is no sign-in, server, payroll or real HR data.</div>
-<section id="overview" aria-labelledby="overview-title"><div class="sectionhead"><h2 id="overview-title">Overview</h2><span class="caption">Live metrics from your demo records</span></div><div id="metrics" class="metrics"></div><div class="panel attendance"><h3>Attendance snapshot</h3><div id="attendance-bars"></div><p class="caption">A current manual status snapshot, not a timesheet or historical record.</p></div></section>
+<section class="panel workflow-panel" aria-labelledby="workflow-title"><h2 id="workflow-title">10 core workflows</h2>
+<p class="caption">Jump straight into real demo actions. Each works from local fictional records.</p>
+<div class="workflow-grid">
+<button class="workflow" data-trigger="add-employee"><span>01</span> Add employee</button>
+<a class="workflow" href="#directory"><span>02</span> Find &amp; edit employees</a>
+<button class="workflow" data-trigger="add-team"><span>03</span> Create team</button>
+<a class="workflow" href="#teams"><span>04</span> Rename &amp; remove teams</a>
+<a class="workflow" href="#directory"><span>05</span> Set current attendance</a>
+<button class="workflow" data-trigger="add-attendance"><span>06</span> Record dated attendance</button>
+<a class="workflow" href="#attendance-history"><span>07</span> Browse attendance records</a>
+<button class="workflow" data-trigger="add-leave"><span>08</span> Submit leave request</button>
+<a class="workflow" href="#leave"><span>09</span> Review &amp; decide leave</a>
+<a class="workflow" href="#reports"><span>10</span> Report &amp; export capacity</a>
+</div></section>
+<section id="overview" aria-labelledby="overview-title"><div class="sectionhead"><h2 id="overview-title">Overview</h2><span class="caption">Live metrics from your demo records</span></div><div id="metrics" class="metrics"></div><div class="panel attendance"><h3>Attendance snapshot</h3><div id="attendance-bars"></div><p class="caption">Current manual status (independent from dated attendance records).</p></div></section>
 <section id="directory" aria-labelledby="directory-title"><div class="sectionhead"><div><h2 id="directory-title">Employee directory</h2><p class="caption">Manage your demo workforce and update attendance.</p></div><button class="btn" id="add-employee">+ Add employee</button></div>
 <div class="panel">
 <div class="filters"><label>Search employees<input type="search" id="search" placeholder="Name, ID or role"></label><label>Team<select id="team-filter"></select></label></div>
 <div class="tablewrap"><table><thead><tr><th scope="col">Employee</th><th scope="col">Team</th><th scope="col">Role</th><th scope="col">Attendance</th><th scope="col">Actions</th></tr></thead><tbody id="employees"></tbody></table></div>
 <p id="employee-count" class="caption"></p>
 </div></section>
-<section id="teams" aria-labelledby="teams-title"><div class="sectionhead"><div><h2 id="teams-title">Teams</h2><p class="caption">Employees by department. Empty teams can be removed.</p></div><button id="add-team" class="btn">+ New team</button></div><div id="team-cards" class="teamcards"></div></section>
-<section id="leave" aria-labelledby="leave-title"><div class="sectionhead"><div><h2 id="leave-title">Leave requests</h2><p class="caption">Submit fictional requests, then approve or decline them.</p></div><button id="add-leave" class="btn">+ New request</button></div><div class="panel"><div class="tablewrap"><table><thead><tr><th scope="col">Request</th><th scope="col">Employee</th><th scope="col">Dates</th><th scope="col">Status</th><th scope="col">Decision</th></tr></thead><tbody id="requests"></tbody></table></div></div></section>
+<section id="teams" aria-labelledby="teams-title"><div class="sectionhead"><div><h2 id="teams-title">Teams</h2><p class="caption">Employees by department. Rename teams or remove empty ones.</p></div><button id="add-team" class="btn">+ New team</button></div><div id="team-cards" class="teamcards"></div></section>
+<section id="attendance-history" aria-labelledby="attendance-title"><div class="sectionhead"><div><h2 id="attendance-title">Attendance records</h2><p class="caption">One fictional record per employee and calendar date. Recording again updates the existing entry.</p></div><button id="add-attendance" class="btn">+ Record attendance</button></div><div class="panel"><div class="filters"><label>Employee<select id="history-employee"></select></label><label>Date (optional)<input type="date" id="history-date"></label><button id="clear-history" class="btn secondary">Clear filters</button><button id="export-history" class="btn secondary">Export matching CSV</button></div>
+<div class="tablewrap"><table><thead><tr><th scope="col">Date</th><th scope="col">Employee</th><th scope="col">Recorded status</th></tr></thead><tbody id="history-rows"></tbody></table></div><p class="caption">Date records do not alter the independent manual attendance snapshot.</p></div></section>
+<section id="leave" aria-labelledby="leave-title"><div class="sectionhead"><div><h2 id="leave-title">Leave requests</h2><p class="caption">Submit fictional requests, then approve or decline them.</p></div><button id="add-leave" class="btn">+ New request</button></div><div class="panel"><div class="filters"><label>Request status<select id="leave-filter"><option value="">All requests</option><option>Pending</option><option>Approved</option><option>Declined</option></select></label></div><div class="tablewrap"><table><thead><tr><th scope="col">Request</th><th scope="col">Employee</th><th scope="col">Dates</th><th scope="col">Status</th><th scope="col">Decision</th></tr></thead><tbody id="requests"></tbody></table></div></div></section>
+<section id="reports" aria-labelledby="report-title"><div class="sectionhead"><div><h2 id="report-title">Team capacity report</h2><p class="caption">Current team membership, dated attendance and approved leave overlap.</p></div><button id="export-report" class="btn">Export CSV</button></div><div class="panel"><div class="filters"><label>Report date<input type="date" id="report-date" value="2027-01-04" required></label></div><div class="tablewrap"><table><thead><tr><th scope="col">Team</th><th scope="col">Headcount</th><th scope="col">Present</th><th scope="col">Remote</th><th scope="col">Absent</th><th scope="col">Unrecorded</th><th scope="col">Approved leave</th></tr></thead><tbody id="report-rows"></tbody></table></div><p class="caption">Approved leave is a separate indicator and can overlap attendance. Historical reports use current department assignments, not past team membership.</p></div></section>
 <footer>PeopleDesk · MIT-licensed portfolio project · <a href="https://github.com/Vikram-Pagadala/employee-management-system">Source and contributions</a></footer></main>
 </div>
 <dialog id="editor" aria-labelledby="editor-title"><form id="editor-form"><div class="dialog-top"><h2 id="editor-title"></h2><button type="button" id="close-editor" class="icon-btn" aria-label="Close dialog">×</button></div><div id="fields"></div><p id="form-error" role="alert" class="error"></p><div class="actions"><button type="button" id="cancel" class="btn secondary">Cancel</button><button type="submit" class="btn">Save</button></div></form></dialog>
