@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PeopleDesk | Employee Management System</title><meta name="description" content="An open-source, browser-only synthetic workforce management demo."><link rel="stylesheet" href="style.css">
+<script src="model.js" defer></script><script src="app.js" defer></script></head>
+<body>
+<a href="#main" class="skip">Skip to main content</a>
+<div class="shell">
+<aside class="sidebar"><div class="brand"><span class="logo" aria-hidden="true">P</span><div>PeopleDesk<small>WORKFORCE STUDIO</small></div></div>
+<p class="navtitle">WORKSPACE</p><nav aria-label="Main navigation">
+<a href="#overview">◫ &nbsp; Overview</a><a href="#directory">◉ &nbsp; Directory</a><a href="#teams">▧ &nbsp; Teams</a><a href="#leave">▤ &nbsp; Leave requests</a></nav>
+<div class="sidefoot"><span class="demo-dot"></span> Demo workspace<br><small>Browser-only · synthetic data</small></div>
+</aside>
+<main id="main" tabindex="-1">
+<header class="top"><div><p class="eyebrow">EMPLOYEE MANAGEMENT SYSTEM</p><h1>People, organized.</h1><p class="sub">A clear view of your sample workforce, teams and requests.</p></div><button id="reset" class="btn secondary">Reset demo</button></header>
+<div class="notice" role="note"><strong>Demo only.</strong> Use fictional names. Records stay in this browser; there is no sign-in, server, payroll or real HR data.</div>
+<section id="overview" aria-labelledby="overview-title"><div class="sectionhead"><h2 id="overview-title">Overview</h2><span class="caption">Live metrics from your demo records</span></div><div id="metrics" class="metrics"></div><div class="panel attendance"><h3>Attendance snapshot</h3><div id="attendance-bars"></div><p class="caption">A current manual status snapshot, not a timesheet or historical record.</p></div></section>
+<section id="directory" aria-labelledby="directory-title"><div class="sectionhead"><div><h2 id="directory-title">Employee directory</h2><p class="caption">Manage your demo workforce and update attendance.</p></div><button class="btn" id="add-employee">+ Add employee</button></div>
+<div class="panel">
+<div class="filters"><label>Search employees<input type="search" id="search" placeholder="Name, ID or role"></label><label>Team<select id="team-filter"></select></label></div>
+<div class="tablewrap"><table><thead><tr><th scope="col">Employee</th><th scope="col">Team</th><th scope="col">Role</th><th scope="col">Attendance</th><th scope="col">Actions</th></tr></thead><tbody id="employees"></tbody></table></div>
+<p id="employee-count" class="caption"></p>
+</div></section>
+<section id="teams" aria-labelledby="teams-title"><div class="sectionhead"><div><h2 id="teams-title">Teams</h2><p class="caption">Employees by department. Empty teams can be removed.</p></div><button id="add-team" class="btn">+ New team</button></div><div id="team-cards" class="teamcards"></div></section>
+<section id="leave" aria-labelledby="leave-title"><div class="sectionhead"><div><h2 id="leave-title">Leave requests</h2><p class="caption">Submit fictional requests, then approve or decline them.</p></div><button id="add-leave" class="btn">+ New request</button></div><div class="panel"><div class="tablewrap"><table><thead><tr><th scope="col">Request</th><th scope="col">Employee</th><th scope="col">Dates</th><th scope="col">Status</th><th scope="col">Decision</th></tr></thead><tbody id="requests"></tbody></table></div></div></section>
+<footer>PeopleDesk · MIT-licensed portfolio project · <a href="https://github.com/Vikram-Pagadala/employee-management-system">Source and contributions</a></footer></main>
+</div>
+<dialog id="editor" aria-labelledby="editor-title"><form id="editor-form"><div class="dialog-top"><h2 id="editor-title"></h2><button type="button" id="close-editor" class="icon-btn" aria-label="Close dialog">×</button></div><div id="fields"></div><p id="form-error" role="alert" class="error"></p><div class="actions"><button type="button" id="cancel" class="btn secondary">Cancel</button><button type="submit" class="btn">Save</button></div></form></dialog>
+<div role="status" aria-live="polite" id="toast" class="toast"></div>
+<noscript><p>This demo requires JavaScript. No server is needed.</p></noscript>
+</body></html>
