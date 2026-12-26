@@ -74,9 +74,47 @@ test('CSV export escapes quotes, commas and neutralizes spreadsheet formulas',()
   assert.equal(M.toCsv(['A','B'],[['a,b','say "yes"'],['=NOW()','  +x']]),'"A","B"\r\n"a,b","say ""yes"""\r\n"\'=NOW()","\'  +x"\r\n');
 });
 test('v1 storage is migrated additively and damaged history falls back safely',()=>{
-  const old=M.seed();delete old.history;old.employees[0].name='Edited fictional person';
+  const old=M.seed();delete old.history;old.employees[0].name='Edited sample person';
   const loaded=M.load({getItem:()=>JSON.stringify(old)});
-  assert.equal(loaded.employees[0].name,'Edited fictional person');assert.deepEqual(loaded.history,[]);
+  assert.equal(loaded.employees[0].name,'Edited sample person');assert.deepEqual(loaded.history,[]);
   const malformed=M.seed();malformed.history.push({...malformed.history[0]});
   assert.deepEqual(M.load({getItem:()=>JSON.stringify(malformed)}),M.seed());
+});
+
+test('first-visit walkthrough opens, advances, closes, persists, reopens and links to a working area',async()=>{
+ const {readFileSync:read}=await import('node:fs'),{runInNewContext}=await import('node:vm');
+ const module={exports:{}};runInNewContext(read('./tour.js','utf8'),{module});
+ const {config,init}=module.exports,html=read('./index.html','utf8');
+ assert.ok(config.steps.length>=5);assert.ok(html.includes('src="./tour.js"'));
+ for(const step of config.steps)assert.ok(html.includes(config.mode==='button'?'data-view="'+step[2]+'"':'href="#'+step[2]+'"'),step[2]);
+ const store=new Map(),win={localStorage:{getItem:k=>store.get(k),setItem:(k,v)=>store.set(k,v)},location:{}};
+ function build(){
+  const map=new Map(),found=[];
+  function node(id){
+   if(!map.has(id)){const handlers={};map.set(id,{id,open:false,events:handlers,textContent:'',disabled:false,focus(){this.focused=true},addEventListener(type,fn){handlers[type]=fn},click(){this.clicked=true;handlers.click?.()},showModal(){this.open=true},close(){this.open=false;handlers.close?.()}})}
+   return map.get(id);
+  }
+  const body=node('body');const doc={body,activeElement:body,getElementById:node,querySelector(sel){found.push(sel);return node(sel)}};
+  return {doc,node,found};
+ }
+ let {doc,node,found}=build();const tour=init(doc,win),dialog=node('tour-dialog');
+ assert.equal(dialog.open,true);assert.equal(node('tour-back').disabled,true);assert.equal(node('tour-heading').textContent,config.steps[0][0]);
+ node('tour-next').click();assert.equal(tour.current(),1);node('tour-back').click();assert.equal(tour.current(),0);
+ node('tour-skip').click();assert.equal(dialog.open,false);assert.equal(store.get(config.key),'seen');
+ ({doc,node,found}=build());init(doc,win);assert.equal(node('tour-dialog').open,false);node('tour-open').click();assert.equal(node('tour-dialog').open,true);
+ node('tour-next').click();node('tour-explore').click();assert.equal(node('tour-dialog').open,false);assert.ok(found[0].includes(config.steps[1][2]));
+ node('tour-open').click();for(let i=0;i<config.steps.length;i++)node('tour-next').click();assert.equal(node('tour-dialog').open,false);
+ node('tour-open').click();let prevented=false;node('tour-dialog').events.cancel({preventDefault(){prevented=true}});assert.ok(prevented);assert.equal(node('tour-dialog').open,false);
+});
+
+test('PeopleDesk entrypoint renders actual attendance, team and leave insight bars',async()=>{
+ const {readFileSync}=await import('node:fs'),{runInNewContext}=await import('node:vm'),nodes=new Map();
+ const make=tag=>({tag,style:{},children:[],value:'',textContent:'',append(...xs){this.children.push(...xs)},replaceChildren(...xs){this.children=xs},setAttribute(){},addEventListener(){},focus(){},querySelector(){return null}});
+ const get=id=>{if(!nodes.has(id))nodes.set(id,make(id));return nodes.get(id)};
+ get('report-date').value='2027-01-04';
+ const doc={getElementById:get,createElement:make,querySelectorAll:()=>[]};
+ runInNewContext(readFileSync('./app.js','utf8'),{window:{PeopleDesk:M},document:doc,localStorage:{getItem:()=>null,setItem(){}},setTimeout,clearTimeout,confirm:()=>false});
+ assert.equal(get('attendance-bars').children.length,4);assert.equal(get('team-distribution').children.length,M.seed().departments.length);assert.equal(get('leave-distribution').children.length,3);
+ const teams=get('team-distribution').children.map(row=>Number(row.children[2].textContent));assert.equal(teams.reduce((a,b)=>a+b,0),M.seed().employees.length);
+ assert.ok(readFileSync('./index.html','utf8').includes('employee-management-system/discussions'));
 });

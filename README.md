@@ -2,7 +2,7 @@
 
 ![PeopleDesk logo](logo.svg)
 
-An open-source static, browser-only employee management demo. A fictional workforce is included to explore team assignments, attendance status, leave decisions and dashboard counts. No account, database or server needed.
+An open-source static, browser-only employee management demo. A sample workforce is included to explore team assignments, attendance status, leave decisions and dashboard counts. No account, database or server needed.
 
 ## Run
 
@@ -17,18 +17,18 @@ python3 -m http.server 8000
 
 The dashboard contains ten numbered shortcuts, with controls grouped into their respective sections.
 
-1. Add a fictional employee with an automatically generated ID.
+1. Add a sample employee with an automatically generated ID.
 2. Search, filter and edit directory records.
 3. Create teams.
 4. Rename teams (updates current assignments) or remove empty teams.
 5. Update the manual current attendance status per employee.
 6. Record or update a status for a particular employee and calendar date.
 7. Browse dated attendance records by employee or date, and export matching rows as CSV.
-8. Submit a fictional leave request with inclusive start/end dates.
+8. Submit a sample leave request with inclusive start/end dates.
 9. Filter leave by status and approve or decline pending requests.
 10. Select a date in the team capacity report; export team headcount, dated attendance and approved-leave counts as CSV.
 
-Supporting features include live metrics, a snapshot chart, local persistence and confirmation before reset or removal of an empty team. Duplicate department names, invalid attendance and leave dates, overlapping active requests and deleting occupied departments are rejected. Dated attendance uses a single record per employee/date; another submission updates that record. Older v1 local data is migrated additively (no new historical records invented), and reset restores the included fictional sample.
+Supporting features include live metrics, a snapshot chart, local persistence and confirmation before reset or removal of an empty team. Duplicate department names, invalid attendance and leave dates, overlapping active requests and deleting occupied departments are rejected. Dated attendance uses a single record per employee/date; another submission updates that record. Older v1 local data is migrated additively (no new historical records invented), and reset restores the included sample.
 
 ## Technical overview
 
@@ -46,16 +46,44 @@ For GitHub Pages, open repository **Settings → Pages**, select **Deploy from a
 
 ## Demo boundaries
 
-All initial employee names and IDs are fictional. Use fictional records only. LocalStorage is browser-local; it is not encrypted, shared, authenticated, synchronized or a production-grade HR system. The current attendance snapshot is manually selected and independent of dated attendance history. The capacity report uses current team assignments, not historical roster snapshots, and approved leave is a separate overlapping indicator. Leave dates are inclusive calendar days; no workday, holiday or payroll calculations are included. No payroll, sensitive health particulars or real employee data should be entered. There is no backend or authorization; all visitors control their own demo state.
+All initial employee names and IDs are sample records. Use sample records only. LocalStorage is browser-local; it is not encrypted, shared, authenticated, synchronized or a production-grade HR system. The current attendance snapshot is manually selected and independent of dated attendance history. The capacity report uses current team assignments, not historical roster snapshots, and approved leave is a separate overlapping indicator. Leave dates are inclusive calendar days; no workday, holiday or payroll calculations are included. No payroll, sensitive health particulars or real employee data should be entered. There is no backend or authorization; all visitors control their own demo state.
 
 ## Contributing
 
 Forks welcome. Please use GitHub Discussions for feedback and feature ideas; use Issues for specific reproducible bugs. Potential directions for discussion:
 
 - keyboard and screen-reader usability testing
-- import and preview of fictional CSV records
+- import and preview of sample CSV records
 - optional historical department assignment snapshots
 - leave-calendar visualizations
 - localization or RTL language support
 
 These are roadmap suggestions, not seeded issues or commitments. See [CONTRIBUTING](CONTRIBUTING.md), [CODE_OF_CONDUCT](CODE_OF_CONDUCT.md), [SECURITY](SECURITY.md) and [LICENSE](LICENSE).
+
+
+## First-visit walkthrough and feature guide
+
+The first visit opens an interactive step-by-step guide. Choose Next or Back, skip/close at any time, or open the feature described in the current step. The **Explore guide** button lets you reopen it. Completion stays in your browser; clearing browser storage may show it again. The guide does not edit or submit records.
+
+### Welcome to PeopleDesk
+Explore employee administration using sample records. Changes stay in this browser. Never enter real HR or personal information; no login, server or payroll processing is included.
+
+### Read your workforce overview
+See employee, team, attendance and pending-leave totals. Ten core workflow shortcuts lead to working tools.
+
+### Manage employees and teams
+Add an employee sample, search the directory, edit role or team, and set manual attendance. Create, rename or remove empty teams; linked records are protected.
+
+### Record dated attendance
+Record one entry per employee and date. A repeat updates that date; the manual snapshot stays independent. Filter and export attendance history as CSV.
+
+### Review leave requests
+Submit a sample inclusive date-range request, then approve or decline it. These actions are only local workflow demonstrations.
+
+### Report capacity and reset
+Pick a report date and export team headcount, attendance and approved-leave overlaps. Reset demo restores the supplied dataset after confirmation.
+
+
+## Welcome and live visual insights
+
+The original local SVG hero illustration represents the PeopleDesk workflow category. Live visual insights derive from current sample app state instead of promotional or fabricated metrics. Share ideas and feedback through [GitHub Discussions](https://github.com/Vikram-Pagadala/employee-management-system/discussions); report reproducible bugs in GitHub Issues.
