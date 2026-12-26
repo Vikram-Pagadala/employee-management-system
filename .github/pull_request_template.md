@@ -1,9 +1,9 @@
-## What changed and why?
+## Purpose
 
-## Test results
-- [ ] Node tests pass (`node --test`).
-- [ ] Relevant live-browser and mobile/keyboard flows checked where possible.
-- [ ] Docs updated as needed.
-- [ ] Only fictional records; no personal data, secrets, real transactions, or production claims.
+## Changes
 
-Link any relevant Discussion or Issue.
+## Validation
+- [ ] Node tests pass
+- [ ] Relevant browser flows checked
+- [ ] Accessibility and documentation reviewed
+- [ ] No private data or secrets
