@@ -2,8 +2,8 @@
 <html lang="en">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PeopleDesk | Employee Management System</title><meta name="description" content="An open-source, browser-only workforce operations workspace."><link rel="stylesheet" href="style.css?v=20261227-r2">
-<script src="model.js?v=20261227-r2" defer></script><script src="app.js?v=20261227-r2" defer></script><link rel="icon" type="image/svg+xml" href="./mark.svg"><link rel="stylesheet" href="workspace.css?v=20261227-r2"></head>
-<body class="workspace-locked">
+<script src="model.js?v=20261227-r2" defer></script><script src="app.js?v=20261227-r2" defer></script><link rel="icon" type="image/svg+xml" href="./mark.svg"><link rel="stylesheet" href="workspace.css?v=20261227-r2"><script>(function(){try{var v=localStorage.getItem("apple-appearance")||"system";document.documentElement.dataset.appearance=v==="system"?(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"):v;}catch(e){document.documentElement.dataset.appearance="light";}})();</script><link rel="stylesheet" href="apple-ui.css?v=20261227-spotlight"></head>
+<body class="workspace-locked apple-employee">
 <div id="workspace-login" role="main" aria-labelledby="workspace-login-title">
  <section class="workspace-intro"><div class="workspace-brand"><img src="mark.svg" alt="">PeopleDesk</div><p class="workspace-kicker">WORKFORCE OPERATIONS</p><h1>A clearer way to manage your people.</h1><p>Bring employee records, departments, attendance and leave decisions together in one organized workspace.</p><ul aria-label="Core features"><li>People & teams</li><li>Attendance & leave</li><li>Capacity reporting</li></ul><img src="hero.svg" alt="" class="workspace-art"></section>
  <section class="workspace-entry"><div class="workspace-login-card"><h2 id="workspace-login-title">Sign in to your workspace</h2><p>Explore the dashboard, workflows, schedule and locations.</p>
@@ -22,6 +22,8 @@
 <main id="main" tabindex="-1">
 <header class="top"><div><p class="eyebrow">EMPLOYEE MANAGEMENT SYSTEM</p><h1>People, organized.</h1><p class="sub">A clear view of your sample workforce, teams and requests.</p></div><div class="tour-header-actions"><button id="tour-open" class="btn secondary" type="button">? Explore guide</button><button id="workspace-signout" class="btn secondary" type="button">Sign out</button><button id="reset" class="btn secondary">Reset records</button></div></header>
 <div class="notice" role="note"><strong>Sample records.</strong> Records stay in this browser; do not enter real HR or personal data.</div>
+<section id="overview" aria-labelledby="overview-title"><div class="sectionhead"><h2 id="overview-title">Overview</h2><span class="caption">Live metrics from your sample records · current snapshot only; historical comparison is not available</span></div><div id="metrics" class="metrics"></div><div class="panel attendance"><h3>Attendance snapshot</h3><div id="attendance-bars"></div><p class="caption">Current manual status (independent from dated attendance records).</p></div><div class="insight-grid"><div class="panel insight-chart"><h3>Workforce by team</h3><p class="caption">Employees assigned to each current department.</p><div id="team-distribution"></div></div><div class="panel insight-chart"><h3>Leave decisions</h3><p class="caption">Count of pending, approved and declined requests.</p><div id="leave-distribution"></div></div></div></section>
+
 <section class="welcome-hero" aria-label="Welcome to PeopleDesk"><div class="welcome-copy"><span class="welcome-kicker">WORKFORCE OPERATIONS</span><h2>People, organized.</h2><p>Explore employee records, team structure, attendance and leave decisions from a single sample workspace.</p><a href="https://github.com/Vikram-Pagadala/employee-management-system/discussions" class="discussion-link">Share ideas in GitHub Discussions ↗</a></div><img src="./hero.svg" width="250" height="190" alt="" class="hero-art"></section>
 <section class="panel workflow-panel" aria-labelledby="workflow-title"><h2 id="workflow-title">10 core workflows</h2>
 <p class="caption">Jump straight into working tools. Each works from local sample records.</p>
@@ -37,8 +39,6 @@
 <a class="workflow" href="#leave"><span>09</span> Review &amp; decide leave</a>
 <a class="workflow" href="#reports"><span>10</span> Report &amp; export capacity</a>
 </div></section>
-<section id="overview" aria-labelledby="overview-title"><div class="sectionhead"><h2 id="overview-title">Overview</h2><span class="caption">Live metrics from your sample records</span></div><div id="metrics" class="metrics"></div><div class="panel attendance"><h3>Attendance snapshot</h3><div id="attendance-bars"></div><p class="caption">Current manual status (independent from dated attendance records).</p></div><div class="insight-grid"><div class="panel insight-chart"><h3>Workforce by team</h3><p class="caption">Employees assigned to each current department.</p><div id="team-distribution"></div></div><div class="panel insight-chart"><h3>Leave decisions</h3><p class="caption">Count of pending, approved and declined requests.</p><div id="leave-distribution"></div></div></div></section>
-
 <section id="appointment-panel" aria-labelledby="appointment-heading">
  <div class="appointment-head"><div><h2 id="appointment-heading">People appointments</h2><p>Schedule and manage appointments alongside your existing workflows.</p></div><span class="appointment-count"><strong id="appointment-count">0</strong> scheduled</span></div>
  <div class="appointment-grid"><div><form id="appointment-form"><div class="appointment-fields"><label>Service<select id="appointment-service" required></select></label><label>Location<select id="appointment-location" required></select></label><label>Date<input id="appointment-date" type="date" required></label><label>Time<select id="appointment-time" required></select></label></div><button type="submit">Schedule appointment</button></form><p id="appointment-status" role="status" aria-live="polite"></p><h3>Scheduled appointments</h3><ul id="appointment-list"></ul></div>
@@ -67,5 +67,5 @@
  <button id="tour-explore" type="button" class="tour-explore">Open this area ↗</button>
  <div class="tour-actions"><button id="tour-skip" type="button" class="tour-dismiss">Skip guide</button><div><button id="tour-back" type="button" class="tour-back">← Back</button><button id="tour-next" type="button" class="tour-next">Next →</button></div></div>
 </dialog>
-<script src="./workspace.js?v=20261227-r2" defer></script><script src="./tour.js?v=20261227-r2" defer></script>
-</body></html>
+<script src="./workspace.js?v=20261227-r2" defer></script><script src="./tour.js?v=20261227-spotlight" defer></script>
+<script src="apple-ui.js?v=20261227-apple-toggle" defer></script></body></html>
