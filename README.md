@@ -2,7 +2,7 @@
 
 ![PeopleDesk logo](logo.svg)
 
-An open-source static, browser-only employee management demo. A sample workforce is included to explore team assignments, attendance status, leave decisions and dashboard counts. No account, database or server needed.
+An open-source static, browser-only employee management demo. A sample workforce is included to explore team assignments, attendance status, leave decisions and dashboard counts. Public sample workspace access is included; no database or server needed.
 
 ## Run
 
@@ -66,7 +66,7 @@ These are roadmap suggestions, not seeded issues or commitments. See [CONTRIBUTI
 The first visit opens an interactive step-by-step guide. Choose Next or Back, skip/close at any time, or open the feature described in the current step. The **Explore guide** button lets you reopen it. Completion stays in your browser; clearing browser storage may show it again. The guide does not edit or submit records.
 
 ### Welcome to PeopleDesk
-Explore employee administration using sample records. Changes stay in this browser. Never enter real HR or personal information; no login, server or payroll processing is included.
+Explore employee administration using sample records. Changes stay in this browser. Never enter real HR or personal information; Public access is not secure authentication; no server or payroll processing is included.
 
 ### Read your workforce overview
 See employee, team, attendance and pending-leave totals. Ten core workflow shortcuts lead to working tools.
@@ -81,9 +81,16 @@ Record one entry per employee and date. A repeat updates that date; the manual s
 Submit a sample inclusive date-range request, then approve or decline it. These actions are only local workflow demonstrations.
 
 ### Report capacity and reset
-Pick a report date and export team headcount, attendance and approved-leave overlaps. Reset demo restores the supplied dataset after confirmation.
+Pick a report date and export team headcount, attendance and approved-leave overlaps. Reset records restores the supplied dataset after confirmation.
 
 
 ## Welcome and live visual insights
 
 The original local SVG hero illustration represents the PeopleDesk workflow category. Live visual insights derive from current sample app state instead of promotional or fabricated metrics. Share ideas and feedback through [GitHub Discussions](https://github.com/Vikram-Pagadala/employee-management-system/discussions); report reproducible bugs in GitHub Issues.
+
+
+## Workspace access and scheduling
+
+Open the site and sign in with the public credentials shown on its entrance screen: `admin@peopledesk.com` / `Admin#3696`. This is a browser-local sample-access flow, not genuine authentication or authorization; all source and sample data are public. Do not reuse this password or enter personal, confidential or production records.
+
+Use the appointment panel to choose a service, location, date and free half-hour slot, then schedule or cancel it. Appointment changes stay in this browser. The selectable map is illustrative, with no real addresses or external service requests. Dashboard values remain derived from sample data, not invented operational figures.

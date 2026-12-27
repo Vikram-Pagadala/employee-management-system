@@ -1,7 +1,7 @@
 /* Accessible, browser-local first-visit product tour. No external dependencies. */
 (function(){
   'use strict';
-  const config={"key": "peopledesk-tour.v1", "mode": "anchor", "steps": [["Welcome to PeopleDesk", "Explore employee administration using sample records. Changes stay in this browser. Never enter real HR or personal information; no login, server or payroll processing is included.", "overview"], ["Read your workforce overview", "See employee, team, attendance and pending-leave totals. Ten core workflow shortcuts lead to working tools.", "overview"], ["Manage employees and teams", "Add an employee sample, search the directory, edit role or team, and set manual attendance. Create, rename or remove empty teams; linked records are protected.", "directory"], ["Record dated attendance", "Record one entry per employee and date. A repeat updates that date; the manual snapshot stays independent. Filter and export attendance history as CSV.", "attendance-history"], ["Review leave requests", "Submit a sample inclusive date-range request, then approve or decline it. These actions are only local workflow demonstrations.", "leave"], ["Report capacity and reset", "Pick a report date and export team headcount, attendance and approved-leave overlaps. Reset demo restores the supplied dataset after confirmation.", "reports"]]};
+  const config={"key": "peopledesk-tour.v1", "mode": "anchor", "steps": [["Welcome to PeopleDesk", "Explore employee administration using sample records. Changes stay in this browser. Never enter real HR or personal information; Public access does not protect private data; no server or payroll processing is included.", "overview"], ["Read your workforce overview", "See employee, team, attendance and pending-leave totals. Ten core workflow shortcuts lead to working tools.", "overview"], ["Manage employees and teams", "Add an employee sample, search the directory, edit role or team, and set manual attendance. Create, rename or remove empty teams; linked records are protected.", "directory"], ["Record dated attendance", "Record one entry per employee and date. A repeat updates that date; the manual snapshot stays independent. Filter and export attendance history as CSV.", "attendance-history"], ["Review leave requests", "Submit a sample inclusive date-range request, then approve or decline it. These actions are stored locally.", "leave"], ["Report capacity and reset", "Pick a report date and export team headcount, attendance and approved-leave overlaps. Reset records restores the supplied dataset after confirmation.", "reports"]]};
   const init=(doc,win)=>{
     const $=id=>doc.getElementById(id),dialog=$('tour-dialog'),opener=$('tour-open');
     if(!dialog||!opener)return;
@@ -37,7 +37,8 @@
       }else if(returnTo&&typeof returnTo.focus==='function'&&returnTo!==doc.body){returnTo.focus()}
       else opener.focus();
     });
-    if(!seen())open();
+    if(!seen()&&!doc.body?.classList?.contains('workspace-locked'))open();
+    doc.addEventListener?.('workspace:opened',()=>{if(!seen())open();});
     return {open,finish,current:()=>current};
   };
   if(typeof module!=='undefined'&&module.exports)module.exports={config,init};

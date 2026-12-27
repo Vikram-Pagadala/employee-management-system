@@ -1,22 +1,30 @@
 <!doctype html>
 <html lang="en">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PeopleDesk | Employee Management System</title><meta name="description" content="An open-source, browser-only synthetic workforce management demo."><link rel="stylesheet" href="style.css">
-<script src="model.js" defer></script><script src="app.js" defer></script><link rel="icon" type="image/svg+xml" href="./mark.svg"></head>
-<body>
+<title>PeopleDesk | Employee Management System</title><meta name="description" content="An open-source, browser-only workforce operations workspace."><link rel="stylesheet" href="style.css">
+<script src="model.js" defer></script><script src="app.js" defer></script><link rel="icon" type="image/svg+xml" href="./mark.svg"><link rel="stylesheet" href="workspace.css"></head>
+<body class="workspace-locked">
+<div id="workspace-login" role="main" aria-labelledby="workspace-login-title">
+ <section class="workspace-intro"><div class="workspace-brand"><img src="mark.svg" alt="">PeopleDesk</div><p class="workspace-kicker">WORKFORCE OPERATIONS</p><h1>A clearer way to manage your people.</h1><p>Bring employee records, departments, attendance and leave decisions together in one organized workspace.</p><ul aria-label="Core features"><li>People & teams</li><li>Attendance & leave</li><li>Capacity reporting</li></ul><img src="hero.svg" alt="" class="workspace-art"></section>
+ <section class="workspace-entry"><div class="workspace-login-card"><h2 id="workspace-login-title">Sign in to your workspace</h2><p>Explore the dashboard, workflows, schedule and locations.</p>
+ <div class="workspace-account"><strong>Public workspace access</strong><p>admin@peopledesk.com<br>Password: <code>Admin#3696</code></p><button type="button" id="workspace-use-account">Use public credentials</button></div>
+ <form id="workspace-login-form"><label for="workspace-email">Email address<input id="workspace-email" type="email" required autocomplete="off" placeholder="admin@peopledesk.com"></label><label for="workspace-password">Password<input id="workspace-password" type="password" required autocomplete="off"></label><p id="workspace-login-error" role="alert"></p><button type="submit">Sign in →</button></form>
+ <p class="workspace-privacy">Public access with sample records. This is a browser-local sign-in flow, not secure account protection. Do not enter private information.</p></div></section>
+</div>
+
 <a href="#main" class="skip">Skip to main content</a>
 <div class="shell">
 <aside class="sidebar"><div class="brand"><span class="logo" aria-hidden="true"><img src="./mark.svg" alt="" width="40" height="40"></span><div>PeopleDesk<small>WORKFORCE STUDIO</small></div></div>
 <p class="navtitle">WORKSPACE</p><nav aria-label="Main navigation">
-<a href="#overview">◫ &nbsp; Overview</a><a href="#directory">◉ &nbsp; Directory</a><a href="#teams">▧ &nbsp; Teams</a><a href="#attendance-history">◷ &nbsp; Attendance records</a><a href="#leave">▤ &nbsp; Leave requests</a><a href="#reports">▥ &nbsp; Reports &amp; exports</a></nav>
-<div class="sidefoot"><span class="demo-dot"></span> Demo workspace<br><small>Browser-only · synthetic data</small></div>
+<a href="#overview">◫ &nbsp; Overview</a><a href="#directory">◉ &nbsp; Directory</a><a href="#teams">▧ &nbsp; Teams</a><a href="#attendance-history">◷ &nbsp; Attendance records</a><a href="#leave">▤ &nbsp; Leave requests</a><a href="#reports">▥ &nbsp; Reports &amp; exports</a><a href="#appointment-panel">◷ &nbsp; Appointments</a></nav>
+<div class="sidefoot"><span class="demo-dot"></span> Workspace<br><small>Browser-local · sample records</small></div>
 </aside>
 <main id="main" tabindex="-1">
-<header class="top"><div><p class="eyebrow">EMPLOYEE MANAGEMENT SYSTEM</p><h1>People, organized.</h1><p class="sub">A clear view of your sample workforce, teams and requests.</p></div><div class="tour-header-actions"><button id="tour-open" class="btn secondary" type="button">? Explore guide</button><button id="reset" class="btn secondary">Reset demo</button></div></header>
-<div class="notice" role="note"><strong>Demo only.</strong> Use sample names. Records stay in this browser; there is no sign-in, server, payroll or real HR data.</div>
+<header class="top"><div><p class="eyebrow">EMPLOYEE MANAGEMENT SYSTEM</p><h1>People, organized.</h1><p class="sub">A clear view of your sample workforce, teams and requests.</p></div><div class="tour-header-actions"><button id="tour-open" class="btn secondary" type="button">? Explore guide</button><button id="workspace-signout" class="btn secondary" type="button">Sign out</button><button id="reset" class="btn secondary">Reset records</button></div></header>
+<div class="notice" role="note"><strong>Sample records.</strong> Records stay in this browser; do not enter real HR or personal data.</div>
 <section class="welcome-hero" aria-label="Welcome to PeopleDesk"><div class="welcome-copy"><span class="welcome-kicker">WORKFORCE OPERATIONS</span><h2>People, organized.</h2><p>Explore employee records, team structure, attendance and leave decisions from a single sample workspace.</p><a href="https://github.com/Vikram-Pagadala/employee-management-system/discussions" class="discussion-link">Share ideas in GitHub Discussions ↗</a></div><img src="./hero.svg" width="250" height="190" alt="" class="hero-art"></section>
 <section class="panel workflow-panel" aria-labelledby="workflow-title"><h2 id="workflow-title">10 core workflows</h2>
-<p class="caption">Jump straight into real demo actions. Each works from local sample records.</p>
+<p class="caption">Jump straight into working tools. Each works from local sample records.</p>
 <div class="workflow-grid">
 <button class="workflow" data-trigger="add-employee"><span>01</span> Add employee</button>
 <a class="workflow" href="#directory"><span>02</span> Find &amp; edit employees</a>
@@ -29,8 +37,14 @@
 <a class="workflow" href="#leave"><span>09</span> Review &amp; decide leave</a>
 <a class="workflow" href="#reports"><span>10</span> Report &amp; export capacity</a>
 </div></section>
-<section id="overview" aria-labelledby="overview-title"><div class="sectionhead"><h2 id="overview-title">Overview</h2><span class="caption">Live metrics from your demo records</span></div><div id="metrics" class="metrics"></div><div class="panel attendance"><h3>Attendance snapshot</h3><div id="attendance-bars"></div><p class="caption">Current manual status (independent from dated attendance records).</p></div><div class="insight-grid"><div class="panel insight-chart"><h3>Workforce by team</h3><p class="caption">Employees assigned to each current department.</p><div id="team-distribution"></div></div><div class="panel insight-chart"><h3>Leave decisions</h3><p class="caption">Count of pending, approved and declined requests.</p><div id="leave-distribution"></div></div></div></section>
-<section id="directory" aria-labelledby="directory-title"><div class="sectionhead"><div><h2 id="directory-title">Employee directory</h2><p class="caption">Manage your demo workforce and update attendance.</p></div><button class="btn" id="add-employee">+ Add employee</button></div>
+<section id="overview" aria-labelledby="overview-title"><div class="sectionhead"><h2 id="overview-title">Overview</h2><span class="caption">Live metrics from your sample records</span></div><div id="metrics" class="metrics"></div><div class="panel attendance"><h3>Attendance snapshot</h3><div id="attendance-bars"></div><p class="caption">Current manual status (independent from dated attendance records).</p></div><div class="insight-grid"><div class="panel insight-chart"><h3>Workforce by team</h3><p class="caption">Employees assigned to each current department.</p><div id="team-distribution"></div></div><div class="panel insight-chart"><h3>Leave decisions</h3><p class="caption">Count of pending, approved and declined requests.</p><div id="leave-distribution"></div></div></div></section>
+
+<section id="appointment-panel" aria-labelledby="appointment-heading">
+ <div class="appointment-head"><div><h2 id="appointment-heading">People appointments</h2><p>Schedule and manage appointments alongside your existing workflows.</p></div><span class="appointment-count"><strong id="appointment-count">0</strong> scheduled</span></div>
+ <div class="appointment-grid"><div><form id="appointment-form"><div class="appointment-fields"><label>Service<select id="appointment-service" required></select></label><label>Location<select id="appointment-location" required></select></label><label>Date<input id="appointment-date" type="date" required></label><label>Time<select id="appointment-time" required></select></label></div><button type="submit">Schedule appointment</button></form><p id="appointment-status" role="status" aria-live="polite"></p><h3>Scheduled appointments</h3><ul id="appointment-list"></ul></div>
+ <div><h3>Workspace location map</h3><p>Illustrative locations, not real addresses. Select a marker to choose a location.</p><div id="workspace-map" aria-label="Illustrative workspace site map"><svg viewBox="0 0 480 250" preserveAspectRatio="none" aria-hidden="true"><rect width="480" height="250" fill="#e5eee8"/><path d="M-25 78 H510 M190 -10 V270 M-20 190 H510" stroke="#fff" stroke-width="25"/><path d="M-25 78 H510 M190 -10 V270 M-20 190 H510" stroke="#b5c8be" stroke-width="2" stroke-dasharray="7 7"/><path d="M340 -20 L305 90 L380 275" fill="none" stroke="#bcd8e5" stroke-width="28"/><g fill="#d2ded7"><rect x="18" y="10" width="82" height="40" rx="5"/><rect x="111" y="10" width="48" height="40" rx="5"/><rect x="215" y="113" width="95" height="45" rx="5"/><rect x="20" y="110" width="124" height="43" rx="5"/><rect x="215" y="212" width="95" height="22" rx="5"/><rect x="400" y="100" width="52" height="60" rx="5"/></g></svg></div><p id="workspace-map-status" aria-live="polite"></p><p>Appointments are saved locally on this browser; no external booking is sent.</p></div></div>
+</section>
+<section id="directory" aria-labelledby="directory-title"><div class="sectionhead"><div><h2 id="directory-title">Employee directory</h2><p class="caption">Manage your workforce and update attendance.</p></div><button class="btn" id="add-employee">+ Add employee</button></div>
 <div class="panel">
 <div class="filters"><label>Search employees<input type="search" id="search" placeholder="Name, ID or role"></label><label>Team<select id="team-filter"></select></label></div>
 <div class="tablewrap"><table><thead><tr><th scope="col">Employee</th><th scope="col">Team</th><th scope="col">Role</th><th scope="col">Attendance</th><th scope="col">Actions</th></tr></thead><tbody id="employees"></tbody></table></div>
@@ -45,7 +59,7 @@
 </div>
 <dialog id="editor" aria-labelledby="editor-title"><form id="editor-form"><div class="dialog-top"><h2 id="editor-title"></h2><button type="button" id="close-editor" class="icon-btn" aria-label="Close dialog">×</button></div><div id="fields"></div><p id="form-error" role="alert" class="error"></p><div class="actions"><button type="button" id="cancel" class="btn secondary">Cancel</button><button type="submit" class="btn">Save</button></div></form></dialog>
 <div role="status" aria-live="polite" id="toast" class="toast"></div>
-<noscript><p>This demo requires JavaScript. No server is needed.</p></noscript>
+<noscript><p>This workspace requires JavaScript. No server is needed.</p></noscript>
 <dialog id="tour-dialog" class="product-tour" aria-labelledby="tour-heading" aria-describedby="tour-description">
  <div class="tour-top"><span class="tour-eyebrow">WELCOME GUIDE · PEOPLEDESK</span><button id="tour-close" type="button" class="tour-dismiss" aria-label="Close walkthrough">×</button></div>
  <p id="tour-progress" class="tour-progress" aria-live="polite">Step 1</p>
@@ -53,5 +67,5 @@
  <button id="tour-explore" type="button" class="tour-explore">Open this area ↗</button>
  <div class="tour-actions"><button id="tour-skip" type="button" class="tour-dismiss">Skip guide</button><div><button id="tour-back" type="button" class="tour-back">← Back</button><button id="tour-next" type="button" class="tour-next">Next →</button></div></div>
 </dialog>
-<script src="./tour.js" defer></script>
+<script src="./workspace.js" defer></script><script src="./tour.js" defer></script>
 </body></html>

@@ -1,3 +1,4 @@
+require('./workspace.test.cjs');
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const M = require('./model.js');

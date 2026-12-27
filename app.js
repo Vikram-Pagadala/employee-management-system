@@ -93,6 +93,6 @@
   form.addEventListener('submit',event=>{event.preventDefault();try{submitForm(Object.fromEntries(new FormData(form))); const saved=M.save(localStorage,state);dialog.close();render();notify(saved?'Changes saved':'Changes saved in this session only');}catch(e){$('form-error').textContent=e.message;}});
   for(const id of ['cancel','close-editor']) $(id).addEventListener('click',()=>dialog.close());
   $('search').addEventListener('input',renderDirectory);$('team-filter').addEventListener('change',renderDirectory);
-  $('reset').addEventListener('click',()=>{if(confirm('Restore the original demo records and discard local changes?')){state=M.seed();M.save(localStorage,state);$('search').value='';$('team-filter').value='';$('history-employee').value='';$('history-date').value='';$('leave-filter').value='';$('report-date').value='2027-01-04';render();notify('Demo reset');}});
+  $('reset').addEventListener('click',()=>{if(confirm('Restore the original sample records and discard local changes?')){state=M.seed();M.save(localStorage,state);$('search').value='';$('team-filter').value='';$('history-employee').value='';$('history-date').value='';$('leave-filter').value='';$('report-date').value='2027-01-04';render();notify('Records reset');}});
   render();
 })();
