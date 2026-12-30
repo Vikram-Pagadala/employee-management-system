@@ -91,7 +91,7 @@ The original local SVG hero illustration represents the PeopleDesk workflow cate
 
 ## Workspace access and scheduling
 
-Open the site and sign in with the public credentials shown on its entrance screen: `admin@peopledesk.com` / `Admin#3696`. This is a browser-local sample-access flow, not genuine authentication or authorization; all source and sample data are public. Do not reuse this password or enter personal, confidential or production records.
+Open the site and sign in with the public credentials shown on its entrance screen: `admin@peopledesk.com` / `Admin#9999`. This is a browser-local sample-access flow, not genuine authentication or authorization; all source and sample data are public. Do not reuse this password or enter personal, confidential or production records.
 
 Use the appointment panel to choose a service, location, date and free half-hour slot, then schedule or cancel it. Appointment changes stay in this browser. The selectable map is illustrative, with no real addresses or external service requests. Dashboard values remain derived from sample data, not invented operational figures.
 
@@ -109,3 +109,8 @@ Open the sample workspace and choose **Staff & payroll** near the top of the wor
 4. **Payroll:** choose a date range and calculate illustrative gross pay from scheduled minutes and the current sample hourly rate, rounded per employee. This is not attendance verification, statutory payroll, a payslip, a shared HR database, or an actual payment.
 
 The workforce area is browser-local and separate from other record models, including existing staff or payroll records. Use fictional labels and amounts; do not enter real employee information. Reset only workforce sample records from the staff workspace. For a dedicated payroll workflow, explore [PayLedger](https://vikram-pagadala.github.io/payroll-management-system/). Send feature ideas through this project's GitHub Discussions.
+
+
+## Interaction and accessibility
+
+Short press feedback, disclosure transitions and success/error feedback use one motion language in light and dark mode. Successful record changes use a small check reveal; informational and failed actions remain distinct. Reduced-motion preferences disable these effects. Native scrolling and keyboard workflows are preserved. No new library or backend is required.

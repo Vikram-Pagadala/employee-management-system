@@ -7,7 +7,7 @@
   function button(text, fn, cls='btn secondary small') { const node=el('button',text,cls); node.type='button'; node.addEventListener('click',fn); return node; }
   let timer;
   function notify(message) { $('toast').textContent=message; clearTimeout(timer); timer=setTimeout(()=>$('toast').textContent='',4500); }
-  function change(fn, success) { try { fn(); const saved=M.save(localStorage,state); render(); notify(saved ? success : success+' (storage unavailable; session only)'); return true; } catch(e) { notify(e.message); return false; } }
+  function change(fn, success) { try { fn(); const saved=M.save(localStorage,state); render(); notify(saved ? success : success+' (storage unavailable; session only)'); globalThis.PortfolioMotion?.feedback($('toast'),saved?'success':'info'); return true; } catch(e) { notify(e.message); globalThis.PortfolioMotion?.feedback($('toast'),'error'); return false; } }
   function option(value, text=value) { const o=el('option',text); o.value=value; return o; }
   function select(values, selected) { const node=el('select'); values.forEach(v=>node.append(option(v))); if(values.includes(selected)) node.value=selected; return node; }
   function cell(row,text) { const td=el('td',text); row.append(td); return td; }
