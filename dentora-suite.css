@@ -112,3 +112,16 @@ body .welcome-hero{background:var(--d-gradient)!important}
  body.apple-payroll .topbar .crumb{display:none!important}
  body.apple-payroll .topbar{height:auto;min-height:48px}
 }
+
+/* A single brand welcome, with an independent community callout after the metrics. */
+@media screen{
+body.apple-employee header.top{padding:clamp(20px,3vw,32px)!important;border-radius:24px!important;min-width:0;gap:18px!important;margin-top:14px!important;align-items:center}
+body.apple-employee header.top h1{font-size:clamp(1.85rem,3.4vw,3rem)!important;line-height:1.12}
+body.apple-employee header.top :is(p,.eyebrow){color:#fff!important}
+body.apple-employee .welcome-hero.community-callout{background:var(--d-panel)!important;border:1px solid var(--d-border)!important;color:var(--d-text)!important}
+body.apple-employee .welcome-hero.community-callout::after{display:none}
+body.apple-employee .welcome-hero.community-callout :is(h2,p,.welcome-kicker){color:var(--d-text)!important}
+body.apple-employee .welcome-hero.community-callout h2{font-size:clamp(1.25rem,2vw,1.65rem)!important}
+body.apple-employee .welcome-hero.community-callout .discussion-link{background:var(--d-tint)!important;color:var(--d-accent)!important}
+@media(max-width:767px){body.apple-employee header.top{padding:20px!important;gap:12px!important}body.apple-employee header.top h1{font-size:1.9rem!important}}
+}
