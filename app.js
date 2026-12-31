@@ -70,7 +70,7 @@
   function reportRows(){return M.teamReport(state,$('report-date').value);}
   function renderReport(){const body=$('report-rows');body.replaceChildren();try{for(const item of reportRows()){const row=el('tr');Object.values(item).forEach(v=>cell(row,String(v)));body.append(row);}}catch(e){emptyRow(body,7,e.message);}}
   function downloadCsv(filename,csv){const url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));const link=el('a');link.href=url;link.download=filename;document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);}
-  function render(){renderMetrics();renderInsights();renderDirectory();renderTeams();renderHistory();renderLeave();renderReport();}
+  function render(){renderMetrics();renderInsights();renderDirectory();renderTeams();renderHistory();renderLeave();renderReport();globalThis.PortfolioReports?.refresh();}
   const dialog=$('editor'),form=$('editor-form'),fields=$('fields');let submitForm;
   function field(name,label,type,values,current='') {
     const wrapper=el('label',label); let node;
@@ -94,5 +94,14 @@
   for(const id of ['cancel','close-editor']) $(id).addEventListener('click',()=>dialog.close());
   $('search').addEventListener('input',renderDirectory);$('team-filter').addEventListener('change',renderDirectory);
   $('reset').addEventListener('click',()=>{if(confirm('Restore the original sample records and discard local changes?')){state=M.seed();M.save(localStorage,state);$('search').value='';$('team-filter').value='';$('history-employee').value='';$('history-date').value='';$('leave-filter').value='';$('report-date').value='2027-01-04';render();notify('Records reset');}});
+  function buildPortfolioReports(){
+   return [
+    {id:'attendance',title:'Attendance history',dated:true,note:'Filters the recorded attendance date, inclusive; individual current team names and employee names are omitted.',headers:['Date','Employee ID','Status'],rows:state.history.map(r=>({start:r.date,end:r.date,status:r.status,cells:[r.date,r.employeeId,r.status]}))},
+    {id:'leave',title:'Leave requests',dated:true,note:'Includes requests whose recorded leave range overlaps the date filter (inclusive). No real salary, contact or personal data is exported.',headers:['From','To','Request ID','Employee ID','Leave type','Status'],rows:state.requests.map(r=>({start:r.start,end:r.end,status:r.status,cells:[r.start,r.end,r.id,r.employeeId,r.type,r.status]}))},
+    {id:'directory',title:'Current directory',dated:false,note:'Current employee records have no joining date. Date filtering is unavailable. Only sample employee IDs and attendance status are included.',headers:['Employee ID','Current attendance'],rows:state.employees.map(e=>({status:e.attendance,cells:[e.id,e.attendance]}))}
+   ];
+  }
+  window.addEventListener?.('load',()=>globalThis.PortfolioReports?.mount(document.getElementById('reports'),'PeopleDesk',buildPortfolioReports),{once:true});
+
   render();
 })();
